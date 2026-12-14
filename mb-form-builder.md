@@ -1,13 +1,13 @@
 ---
 title: "mb-form-builder"
 doc-id: "mb-895c5b30"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # mb-form-builder
 
 Writes the forms of one feature of a Mybizz Anvil application. It is the only way forms are produced, as `mo-ui-production` section 5 sets out. It builds; it does not wire. The Anvil agent fills the event handlers afterwards.
 
-This file is the canonical specification. The installed runnable copy is `~/.config/opencode/skills/mb-form-builder/SKILL.md`; change both together.
+This file is the canonical specification. The installed runnable copy is `~/.config/opencode/skills/mb-form-builder/SKILL.md`, which Claude Code reads through the link `~/.claude/skills/mb-form-builder`; `commit-all.sh` copies this document's body into it at every commit, so only this file is edited.
 
 ## 1. Rules It Follows
 
