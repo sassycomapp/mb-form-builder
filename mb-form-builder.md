@@ -1,7 +1,7 @@
 ---
 title: "mb-form-builder"
 doc-id: "mb-895c5b30"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # mb-form-builder
 
@@ -22,11 +22,11 @@ Read these before writing anything. Where they and this skill differ, they are r
 
 ## 2. Input
 
-The developer names the application and the feature, for example "mb-3-cs App 1, feature `bookings`".
+The developer names the application and the feature by its register number, for example "mb-3-cs App 1, feature f-031".
 
 The skill reads:
 
-1. every screen requirement of the feature: `{slug}-project-library/ui/<package path>/<FormName>/<FormName>-requirement.md`;
+1. every screen requirement of the feature: one section per form in the feature's `screens.md` (`project-library-global/shared-features/shared-f-nnn/` for a shared feature, `{slug}-project-library/features/{slug}-f-nnn/` for a project feature, and the adaptation's `{slug}-f-nnn-a/screens.md` where there is one, whose sections change or add to the shared feature's);
 2. from the project library: the scaffold specification, the user flows, the authoritative schema and the SRS;
 3. the theme's component documentation: `m3-custom-theme-project-library/docs/base-inventory.md`, `docs/components/<Component>.md`, and the application's copy of `docs/component-inventory.yaml` in `tests/`;
 4. `approved_components` in the application's `tests/ts-config.yaml`;
@@ -37,7 +37,7 @@ The skill reads:
 
 Stop and report, writing nothing, when any of these holds:
 
-1. a form of the feature has no screen requirement, or its screen requirement's front matter is not `status: approved`;
+1. a form of the feature has no screen requirement, or the front matter of a `screens.md` it reads is not `status: approved`;
 2. the feature's server module does not exist;
 3. a server function that a screen requirement names does not exist in that module;
 4. the application's `tests/component-inventory.yaml` is missing, or differs from the theme library's `docs/component-inventory.yaml`;
