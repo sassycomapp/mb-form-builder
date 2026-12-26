@@ -1,11 +1,11 @@
 ---
 title: "mb-form-builder"
 doc-id: "mb-895c5b30"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # mb-form-builder
 
-Writes the forms of one feature of a Mybizz Anvil application. It is the only way forms are produced, as `mo-ui-production` section 5 sets out. It builds; it does not wire. The Anvil agent fills the event handlers afterwards.
+Writes the forms of one ticket of a Mybizz Anvil application. It is the only way forms are produced, as `mo-ui-production` section 5 sets out. It builds; it does not wire. The Anvil agent fills the event handlers afterwards.
 
 This file is the canonical specification. The installed runnable copy is `~/.config/opencode/skills/mb-form-builder/SKILL.md`, which Claude Code reads through the link `~/.claude/skills/mb-form-builder`; `commit-all.sh` copies this document's body into it at every commit, so only this file is edited.
 
@@ -14,7 +14,7 @@ This file is the canonical specification. The installed runnable copy is `~/.con
 Read these before writing anything. Where they and this skill differ, they are right and this skill is corrected.
 
 - `project-library-global/specifications-global/spec-ui-standards.md`: every rule a form meets.
-- `project-library-global/specifications-global/mo-ui-production.md` section 5: what this skill reads, writes and checks.
+- `project-library-global/docs-platform/mo-ui-production.md` section 5: what this skill reads, writes and checks.
 - `project-library-global/specifications-global/spec-component-properties.md`: how properties, bindings and events are written.
 - `project-library-global/specifications-global/spec-nomenclature.md` section 1.6: component prefixes and handler names.
 - `project-library-global/specifications-global/spec-translation.md`: phrase keys.
@@ -22,23 +22,23 @@ Read these before writing anything. Where they and this skill differ, they are r
 
 ## 2. Input
 
-The developer names the application and the feature by its register number, for example "mb-3-cs App 1, feature f-031".
+The developer or the PDLF step names the application and the ticket, for example "mb-3-cs App 1, ticket 04-f-031-bookings". A ticket (`pdlf-tickets\{run}\`) builds one feature, or a group of its parts, and lists its forms by module path. The skill takes those forms and no others, also in a correction.
 
 The skill reads:
 
-1. every screen requirement of the feature: one section per form in the feature's `screens.md` (`project-library-global/shared-features/shared-f-nnn/` for a shared feature, `{slug}-project-library/features/{slug}-f-nnn/` for a project feature, and the adaptation's `{slug}-f-nnn-a/screens.md` where there is one, whose sections change or add to the shared feature's);
-2. from the project library: the scaffold specification, the user flows, the authoritative schema and the SRS;
+1. the screen requirement of every form of the ticket: one section per form in the feature's `screens.md` (`project-library-global/shared-features/shared-f-nnn/` for a shared feature, `{slug}-project-library/features/{slug}-f-nnn/` for a project feature, and the adaptation's `{slug}-f-nnn-a/screens.md` where there is one, whose sections change or add to the shared feature's);
+2. the feature folder: `scope.md`, `specification.md` and `tests.md`, from the same place as `screens.md`; and from the project library: the scaffold specification, the user flows (`docs-local\user-flows.md`, made by PDLF Step 19) and the application schema (`docs-local\application-schema.md`);
 3. the theme's component documentation: `m3-custom-theme-project-library/docs/base-inventory.md`, `docs/components/<Component>.md`, and the application's copy of `docs/component-inventory.yaml` in `tests/`;
 4. `approved_components` in the application's `tests/ts-config.yaml`;
-5. the feature's server module in `server_code/`;
+5. the feature's server module in `server_code/`, where a screen requirement names a server function (in the local folder is enough; it need not be on GitHub);
 6. the application's `access-matrix.yaml` and `client_code/shared/translations/en.py`.
 
 ## 3. Gate
 
 Stop and report, writing nothing, when any of these holds:
 
-1. a form of the feature has no screen requirement, or the front matter of a `screens.md` it reads is not `status: approved`;
-2. the feature's server module does not exist;
+1. a form of the ticket has no screen requirement, or the front matter of a `screens.md` it reads is not `status: approved`;
+2. a screen requirement names a server function, and the feature's server module does not exist;
 3. a server function that a screen requirement names does not exist in that module;
 4. the application's `tests/component-inventory.yaml` is missing, or differs from the theme library's `docs/component-inventory.yaml`;
 5. a screen requirement asks for a component, property, event or slot that is not in the inventory, and is not an Anvil component in `approved_components`.
@@ -47,7 +47,9 @@ The report names each failed condition and the file it concerns. Never guess a m
 
 ## 4. Output per Form
 
-For each form of the feature, at its module path:
+A shared, approved form is built as its `screens.md` says.
+
+For each form of the ticket, at its module path:
 
 1. `client_code/<package path>/<FormName>/form_template.html`:
    - the root is `<anvil-form layout="<app package>.layouts.<LayoutForm>">` for a page form, `<anvil-form layout="m3.Layouts.<ThemeLayout>">` for a layout form, or `<anvil-form container="ColumnPanel">` for a form with no layout; `<app package>` is `package_name` in `anvil.yaml`;
@@ -67,7 +69,7 @@ For each form of the feature, at its module path:
 
 ## 5. Old Forms
 
-In the same run, for each old form of the feature:
+In the same run, for each old form the ticket replaces:
 
 1. a new form at the same module path replaces the old form's files in place;
 2. an old form with no new form at its module path is removed: its own folder, its spec sheet and its `access-matrix.yaml` entry;
@@ -94,6 +96,6 @@ End with:
 ## 8. Never
 
 - Never fills an event handler body; that is the Anvil agent's task.
-- Never changes server code, the data table schema or another feature's files.
+- Never changes server code, the data table schema, another feature's files or a form the ticket does not name.
 - Never commits; only the developer commits.
 - Never uses `Label`, `HtmlTemplate`, `HtmlPanel`, Anvil Extras, a YAML form template, or a component, property or value that is not in the theme's documentation.
