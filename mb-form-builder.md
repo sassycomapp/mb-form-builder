@@ -5,7 +5,7 @@ updated: "2026-12-26"
 ---
 # mb-form-builder
 
-Writes the forms of one ticket of a Mybizz Anvil application. It is the only way forms are produced, as `mo-ui-production` section 5 sets out. It builds; it does not wire. The Anvil agent fills the event handlers afterwards.
+Writes the forms of one ticket of a Mybizz Anvil application. It is the only way forms are produced, as `mo-ui-production` section 5 sets out. It builds; it does not wire. The event handlers are filled afterwards, as `mo-ui-production` section 4 sets out.
 
 This file is the canonical specification. The installed runnable copy is `~/.config/opencode/skills/mb-form-builder/SKILL.md`, which Claude Code reads through the link `~/.claude/skills/mb-form-builder`; `commit-all.sh` copies this document's body into it at every commit, so only this file is edited.
 
@@ -95,7 +95,7 @@ End with:
 
 ## 8. Never
 
-- Never fills an event handler body; that is the Anvil agent's task.
+- Never fills an event handler body; wiring is its own step, after the forms are reviewed.
 - Never changes server code, the data table schema, another feature's files or a form the ticket does not name.
-- Never commits; only the developer commits.
+- Never commits.
 - Never uses `Label`, `HtmlTemplate`, `HtmlPanel`, Anvil Extras, a YAML form template, or a component, property or value that is not in the theme's documentation.
