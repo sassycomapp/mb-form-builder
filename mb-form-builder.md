@@ -2,6 +2,8 @@
 title: "mb-form-builder"
 doc-id: "mb-895c5b30"
 updated: "2026-12-26"
+type: system
+aliases: ["mb-895c5b30"]
 ---
 # mb-form-builder
 
